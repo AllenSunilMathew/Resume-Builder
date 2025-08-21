@@ -3,7 +3,36 @@ import Preview from '../Components/Preview'
 import Steps from '../Components/Steps'
 
 function UserForm() {
+ const [userInput, setUserInput] = React.useState({
+    personalDetails: {
+      name: '',
+      jobTitle: '',
+      location: '',
+      email: '',
+      phoneNumber: '',
+      githubLink: '',
+      linkedinLink: '',
+      portfolioLink: ''
+    },
+    educationDetails: {
+      course: '',
+      college: '',
+      univercity: '',
+      year: ''
 
+    },
+    experience: {
+      jobRole: '',
+      company: '',
+      jobLocation: '',
+      duration: '',
+
+    },
+    skill: [],
+    summary: ''
+
+
+  })
 
   return (
     <>
@@ -11,10 +40,10 @@ function UserForm() {
         <div className='row p-5'>
           <div className='col-6'>
             
-            <Steps />
+              <Steps userInput={userInput} setUserInput={setUserInput}/>
           </div>
           <div className='col-6'>
-            <Preview />
+            <Preview userInput={userInput} />
           </div>
         </div>
 
